@@ -164,6 +164,14 @@ config PHY_MAXLINEAR_GPY111
 	help
 	  Enable Maxlinear GPY111 Ethernet PHY Driver
 
+config PHY_MARVELL_88E1116R
+	bool "Marvell 88E1116R PHY Driver"
+	default y
+	depends on DT_HAS_MARVELL_88E1116R_ENABLED
+	select MDIO
+	help
+	  Enable Marvell 88E1116R Ethernet PHY Driver
+
 config PHY_AUTONEG_TIMEOUT_MS
 	int "Auto-negotiation timeout value in milliseconds"
 	default 4000

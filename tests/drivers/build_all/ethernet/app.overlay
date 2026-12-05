@@ -102,6 +102,13 @@
 					reset-deassert-us = <10000>;
 					status = "okay";
 				};
+
+				ethernet-phy@b {
+					compatible = "marvell,88e1116r";
+					reg = <0xb>;
+					marvell,rgmii-delay = "id";
+					status = "okay";
+				};
 			};
 		};
 
