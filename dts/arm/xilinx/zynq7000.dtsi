@@ -108,7 +108,7 @@
 				gpio-controller;
 				#gpio-cells = <2>;
 				ngpios = <32>;
-				status = "okay";
+				status = "disabled";
 			};
 
 			psgpio_bank1: psgpio_bank@1 {
@@ -117,7 +117,7 @@
 				gpio-controller;
 				#gpio-cells = <2>;
 				ngpios = <22>;
-				status = "okay";
+				status = "disabled";
 			};
 
 			psgpio_bank2: psgpio_bank@2 {
@@ -126,7 +126,7 @@
 				gpio-controller;
 				#gpio-cells = <2>;
 				ngpios = <32>;
-				status = "okay";
+				status = "disabled";
 			};
 
 			psgpio_bank3: psgpio_bank@3 {
@@ -135,7 +135,7 @@
 				gpio-controller;
 				#gpio-cells = <2>;
 				ngpios = <32>;
-				status = "okay";
+				status = "disabled";
 			};
 		};
 
