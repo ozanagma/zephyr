@@ -1,0 +1,31 @@
+# Copyright (c) 2026 Ozan Ağma
+# SPDX-License-Identifier: Apache-2.0
+
+description: Marvell 88E1116R Gigabit Ethernet PHY
+
+compatible: "marvell,88e1116r"
+
+include: ethernet-phy-common.yaml
+
+on-bus: mdio
+
+properties:
+  marvell,rgmii-delay:
+    type: string
+    description: |
+      Internal RGMII clock delays of the PHY, set in the MAC specific
+      control register (page 2, register 21). When the property is
+      absent, the driver leaves the register at its reset value.
+
+      - "none": no internal delay
+      - "id": enable RX and TX delay
+      - "rxid": enable RX delay only
+      - "txid": enable TX delay only
+    enum:
+      - "none"
+      - "id"
+      - "rxid"
+      - "txid"
+  default-speeds:
+    default: ["10BASE Half-Duplex", "10BASE Full-Duplex", "100BASE Half-Duplex",
+              "100BASE Full-Duplex", "1000BASE Half-Duplex", "1000BASE Full-Duplex"]
