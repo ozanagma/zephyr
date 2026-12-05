@@ -102,6 +102,22 @@
 	status = "okay";
 };
 
+&psgpio_bank0 {
+	status = "okay";
+};
+
+&psgpio_bank1 {
+	status = "okay";
+};
+
+&psgpio_bank2 {
+	status = "okay";
+};
+
+&psgpio_bank3 {
+	status = "okay";
+};
+
 &gem0 {
 	phy-handle = <&gem0_phy>;
 	clock-frequency = <1000000000>;
