@@ -43,7 +43,16 @@ static ALWAYS_INLINE bool arch_is_in_isr(void)
 
 static ALWAYS_INLINE bool arch_is_in_nested_exception(const struct arch_esf *esf)
 {
+#if defined(CONFIG_USE_SWITCH)
 	return (_current_cpu->arch.exc_depth > 1U) ? (true) : (false);
+#else
+	/*
+	 * exc_depth is only maintained with CONFIG_USE_SWITCH. Otherwise the
+	 * IRQ, SVC and exception entry code all increment nested, so a fault
+	 * taken from a thread sees 1 and one taken from an ISR sees more.
+	 */
+	return (_current_cpu->nested > 1U) ? (true) : (false);
+#endif
 }
 
 /**
