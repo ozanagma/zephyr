@@ -99,6 +99,22 @@
 	status = "okay";
 };
 
+&psgpio_bank0 {
+	status = "okay";
+};
+
+&psgpio_bank1 {
+	status = "okay";
+};
+
+&psgpio_bank2 {
+	status = "okay";
+};
+
+&psgpio_bank3 {
+	status = "okay";
+};
+
 /*
  * GEM0 on MIO16-27 (RGMII) to a Marvell 88E1116R PHY at MDIO address 7. The board's MAC address
  * is stored in an I2C EEPROM that is not read yet, so a locally administered address is used.
