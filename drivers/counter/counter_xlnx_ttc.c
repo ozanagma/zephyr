@@ -163,6 +163,8 @@ struct ttc_data {
 	uint32_t top_value;
 	uint32_t guard_period;
 	atomic_t late_alarm_pending;
+	/* Interrupt register events read outside the ISR, handled by the next ISR run. */
+	atomic_t deferred_int_status;
 	bool guard_period_set;
 	/* Serializes ctrl/int_en register read-modify-write between thread context and the ISR. */
 	struct k_spinlock lock;
@@ -547,6 +549,59 @@ static int ttc_cancel_alarm(const struct device *dev, uint8_t chan_id)
 }
 
 /**
+ * @brief Drop a stale match event of a channel before its alarm interrupt is enabled
+ *
+ * The interrupt register latches match events even while their interrupt is
+ * disabled, so it can still hold a match of an earlier alarm of this channel
+ * that was cancelled or has expired. Enabling the interrupt would then call
+ * the new alarm at once. The register is cleared on read, so the enabled
+ * events read here are passed on to the ISR, and the match of this channel
+ * is kept only if the counter has already reached the new alarm.
+ *
+ * @param dev Pointer to device structure
+ * @param chan_id Channel of the new alarm
+ * @param armed_ticks Counter value read when the alarm was set
+ * @param alarm_ticks Match value of the new alarm
+ */
+static void ttc_drop_stale_match(const struct device *dev, uint8_t chan_id, uint32_t armed_ticks,
+				 uint32_t alarm_ticks)
+{
+	const struct ttc_config *config = dev->config;
+	struct ttc_data *data = dev->data;
+	uint32_t match_bit = ttc_get_interrupt_bit(chan_id);
+	uint32_t int_reg_offset;
+	uint32_t int_en_offset;
+	uint32_t int_status;
+	uint32_t now_ticks;
+	uint32_t top;
+	uint32_t to_alarm;
+	uint32_t elapsed;
+
+	int_reg_offset = ttc_get_register_offset(config->timer_id, TTC_INTERRUPT_REGISTER_1);
+	int_en_offset = ttc_get_register_offset(config->timer_id, TTC_INTERRUPT_ENABLE_1);
+
+	int_status = sys_read32(ttc_get_base(dev) + int_reg_offset);
+	int_status &= sys_read32(ttc_get_base(dev) + int_en_offset) | match_bit;
+
+	if ((int_status & match_bit) != 0U) {
+		(void)ttc_get_value(dev, &now_ticks);
+		top = ttc_get_top_value(dev);
+		to_alarm = (alarm_ticks >= armed_ticks) ? (alarm_ticks - armed_ticks)
+							: (alarm_ticks + top + 1U - armed_ticks);
+		elapsed = (now_ticks >= armed_ticks) ? (now_ticks - armed_ticks)
+						     : (now_ticks + top + 1U - armed_ticks);
+		if (elapsed < to_alarm) {
+			int_status &= ~match_bit;
+		}
+	}
+
+	if (int_status != 0U) {
+		atomic_or(&data->deferred_int_status, int_status);
+		k_irq_set_pending(config->irq_num);
+	}
+}
+
+/**
  * @brief Set alarm on a channel
  */
 static int ttc_set_alarm(const struct device *dev, uint8_t chan_id,
@@ -616,6 +671,8 @@ static int ttc_set_alarm(const struct device *dev, uint8_t chan_id,
 	ctrl_val = sys_read32(ttc_get_base(dev) + ctrl_offset);
 	ctrl_val |= TTC_CNT_CTRL_MATCH;
 	sys_write32(ctrl_val, ttc_get_base(dev) + ctrl_offset);
+
+	ttc_drop_stale_match(dev, chan_id, current_ticks, alarm_ticks);
 
 	int_en_val = sys_read32(ttc_get_base(dev) + int_en_offset);
 	int_en_val |= ttc_get_interrupt_bit(chan_id);
@@ -771,6 +828,8 @@ static void ttc_isr(const void *arg)
 		int_reg_offset = ttc_get_register_offset(timer_cfg->timer_id,
 							 TTC_INTERRUPT_REGISTER_1);
 		int_status = sys_read32(ttc_get_base(timer_dev) + int_reg_offset);
+		int_status |= (uint32_t)atomic_clear(
+			&((struct ttc_data *)timer_dev->data)->deferred_int_status);
 
 		/*
 		 * Still process if int_status is 0: late alarms are marked
