@@ -8164,6 +8164,15 @@ Xilinx Platforms:
   labels:
     - "platform: Xilinx"
 
+Xilinx Platforms (ZC702):
+  status: maintained
+  maintainers:
+    - ozanagma
+  files:
+    - boards/amd/zc702/
+  labels:
+    - "platform: Xilinx"
+
 Xtensa arch:
   status: maintained
   maintainers:
