@@ -1,0 +1,5 @@
+tests:
+  arch.arm64.gicv3_its:
+    platform_allow:
+      - qemu_cortex_a53
+      - qemu_cortex_a53/qemu_cortex_a53/smp

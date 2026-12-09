@@ -1,0 +1,26 @@
+identifier: nucleo_u3c5zi_q
+name: ST Nucleo U3C5ZI Q
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+supported:
+  - arduino_gpio
+  - arduino_i2c
+  - arduino_serial
+  - arduino_spi
+  - backup_sram
+  - can
+  - crypto
+  - dma
+  - gpio
+  - i2c
+  - i2s
+  - rtc
+  - spi
+  - usart
+  - usb_device
+  - watchdog
+ram: 640
+flash: 2048

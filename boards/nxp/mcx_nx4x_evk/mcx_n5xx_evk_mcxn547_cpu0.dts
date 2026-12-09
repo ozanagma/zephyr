@@ -1,0 +1,13 @@
+/*
+ * Copyright 2025-2026 NXP
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include "mcx_n5xx_evk_mcxn547_cpu0.dtsi"
+
+/ {
+	model = "NXP MCX-N5XX-EVK board";
+};

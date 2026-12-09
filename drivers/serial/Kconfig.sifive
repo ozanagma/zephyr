@@ -1,0 +1,14 @@
+# SiFive Freedom UART configuration option
+
+# Copyright (c) 2017 Jean-Paul Etienne <fractalclone@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+config UART_SIFIVE
+	bool "SiFive Freedom serial driver"
+	default y
+	depends on DT_HAS_SIFIVE_UART0_ENABLED
+	select SERIAL_HAS_DRIVER
+	select SERIAL_SUPPORT_INTERRUPT
+	select PINCTRL if SOC_SERIES_FE300
+	help
+	  This option enables the SiFive Freedom serial driver.

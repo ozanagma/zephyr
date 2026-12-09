@@ -1,0 +1,14 @@
+# STM32H735G DISCOVERY board configuration
+
+# Copyright (c) 2021 SILA Embedded Solutions GmbH
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_STM32H735G_DISCO
+
+configdefault ETH_DRIVER
+	default y
+
+configdefault SDMMC_STM32
+	default n
+
+endif # BOARD_STM32H735G_DISCO

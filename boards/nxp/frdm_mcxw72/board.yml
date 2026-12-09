@@ -1,0 +1,8 @@
+board:
+  name: frdm_mcxw72
+  full_name: FRDM-MCXW72
+  vendor: nxp
+  socs:
+    - name: mcxw727c
+      variants:
+        - name: ns

@@ -1,0 +1,424 @@
+# The west manifest file for upstream Zephyr.
+#
+# The per-installation west configuration file, .west/config, sets the
+# path to the project containing this file in the [manifest] section's
+# "path" variable.
+#
+# You are free to create your own manifest files and put them in any
+# repository you want, to create your own custom Zephyr installations.
+# For example, you could create a manifest file in your own out of
+# tree application directory, which would pull this zephyr repository
+# in as an ordinary project.
+#
+# You can pass your manifest repositories to west init when creating a
+# new Zephyr installation. See the west documentation for more
+# information.
+
+manifest:
+  defaults:
+    remote: upstream
+
+  remotes:
+    - name: upstream
+      url-base: https://github.com/zephyrproject-rtos
+    - name: babblesim
+      url-base: https://github.com/BabbleSim
+
+  group-filter: [-babblesim, -optional, -testing]
+
+  #
+  # Please add items below based on alphabetical order
+  # zephyr-keep-sorted-start re(^\s+\- name:)
+  projects:
+    - name: acpica
+      revision: 8d24867bc9c9d81c81eeac59391cda59333affd4
+      path: modules/lib/acpica
+    - name: babblesim_base
+      remote: babblesim
+      repo-path: base
+      path: tools/bsim/components
+      revision: b40fdb2f98409a3c3b596f1595e50e39b78491d9
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_channel_NtNcable
+      remote: babblesim
+      repo-path: ext_2G4_channel_NtNcable
+      path: tools/bsim/components/ext_2G4_channel_NtNcable
+      revision: 20a38c997f507b0aa53817aab3d73a462fff7af1
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_channel_multiatt
+      remote: babblesim
+      repo-path: ext_2G4_channel_multiatt
+      path: tools/bsim/components/ext_2G4_channel_multiatt
+      revision: bde72a57384dde7a4310bcf3843469401be93074
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_device_WLAN_actmod
+      remote: babblesim
+      repo-path: ext_2G4_device_WLAN_actmod
+      path: tools/bsim/components/ext_2G4_device_WLAN_actmod
+      revision: 9cb6d8e72695f6b785e57443f0629a18069d6ce4
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_device_burst_interferer
+      remote: babblesim
+      repo-path: ext_2G4_device_burst_interferer
+      path: tools/bsim/components/ext_2G4_device_burst_interferer
+      revision: 5b5339351d6e6a2368c686c734dc8b2fc65698fc
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_device_playback
+      remote: babblesim
+      repo-path: ext_2G4_device_playback
+      path: tools/bsim/components/ext_2G4_device_playback
+      revision: abb48cd71ddd4e2a9022f4bf49b2712524c483e8
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_libPhyComv1
+      remote: babblesim
+      repo-path: ext_2G4_libPhyComv1
+      path: tools/bsim/components/ext_2G4_libPhyComv1
+      revision: c8e8089a0a67c4da4bfc74ab348d6888fac81962
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_modem_BLE_simple
+      remote: babblesim
+      repo-path: ext_2G4_modem_BLE_simple
+      path: tools/bsim/components/ext_2G4_modem_BLE_simple
+      revision: 6fdae81d5b5e348bd130c038d049b233ce983a74
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_modem_magic
+      remote: babblesim
+      repo-path: ext_2G4_modem_magic
+      path: tools/bsim/components/ext_2G4_modem_magic
+      revision: d8281acb634895c8a769489c27146bdfe1a54938
+      groups:
+        - babblesim
+    - name: babblesim_ext_2G4_phy_v1
+      remote: babblesim
+      repo-path: ext_2G4_phy_v1
+      path: tools/bsim/components/ext_2G4_phy_v1
+      revision: b0e49ae3dd4d6d0f2286fd1392cee1b5206f5bbc
+      groups:
+        - babblesim
+    - name: babblesim_ext_libCryptov1
+      remote: babblesim
+      repo-path: ext_libCryptov1
+      path: tools/bsim/components/ext_libCryptov1
+      revision: da246018ebe031e4fe4a8228187fb459e9f3b2fa
+      groups:
+        - babblesim
+    - name: bsim
+      repo-path: babblesim-manifest
+      revision: 5793402979b984dd81dc699780ae314f0e728ca0
+      path: tools/bsim
+      groups:
+        - babblesim
+    - name: cmsis
+      revision: 512cc7e895e8491696b61f7ba8066b4a182569b8
+      path: modules/hal/cmsis
+      groups:
+        - hal
+    - name: cmsis-dsp
+      revision: 45d23287f5b41be49612281a5e7c802c6a415388
+      path: modules/lib/cmsis-dsp
+    - name: cmsis-nn
+      revision: 73591f72850bfebe95c6f30f6e75a773abb711cd
+      path: modules/lib/cmsis-nn
+    - name: cmsis_6
+      repo-path: CMSIS_6
+      revision: 1c1840af7a7e757d6e2fec3ddb0e5ce0dfcc93c8
+      path: modules/hal/cmsis_6
+      groups:
+        - hal
+    - name: dhara
+      revision: 0e083ded62b911dc1eca1ee99176342541af95c5
+      path: modules/lib/dhara
+    - name: edtt
+      revision: c282625e694f0b53ea53e13231ea6d2f49411768
+      path: tools/edtt
+      groups:
+        - tools
+    - name: fatfs
+      revision: 4f60a12c58c3de4246857ad87c40239ecd93349b
+      path: modules/fs/fatfs
+      groups:
+        - fs
+    - name: hal_adi
+      revision: 0539232f45cfb547e2299e095d0c0806419cd8e6
+      path: modules/hal/adi
+      groups:
+        - hal
+    - name: hal_afbr
+      revision: effa58cab4a5e5f38d03357c73a65600d7414a67
+      path: modules/hal/afbr
+      groups:
+        - hal
+    - name: hal_ambiq
+      revision: 61b293a49db34030c545f99101f7ebf6a3050314
+      path: modules/hal/ambiq
+      groups:
+        - hal
+    - name: hal_atmel
+      revision: f2c55d9f698d13e00606ebf9b8835bc214b47ca1
+      path: modules/hal/atmel
+      groups:
+        - hal
+    - name: hal_bouffalolab
+      path: modules/hal/bouffalolab
+      revision: 53329d08a8afa9a2c68f095f12b1cd8e3229b845
+      groups:
+        - hal
+    - name: hal_espressif
+      revision: 52bbe38ab5b999147169d83eb50a6a0a6d02b84e
+      path: modules/hal/espressif
+      west-commands: west/west-commands.yml
+      groups:
+        - hal
+    - name: hal_ethos_u
+      revision: fe89c4ae74c8551d825d05f4c9364418ac709f26
+      path: modules/hal/ethos_u
+      groups:
+        - hal
+    - name: hal_gigadevice
+      revision: 1f30b2e4d82cece8898ac8a717efd3c5a3f17a57
+      path: modules/hal/gigadevice
+      groups:
+        - hal
+    - name: hal_infineon
+      revision: f55301273877930c8e78fe50d878a8e7ee044c79
+      path: modules/hal/infineon
+      groups:
+        - hal
+    - name: hal_intel
+      revision: 884c7a79a48efef50bc0d12c86f5d0951748f24d
+      path: modules/hal/intel
+      groups:
+        - hal
+    - name: hal_microchip
+      revision: bacd1a72e13e37203c6ed4c1ffb2108f5ae00420
+      path: modules/hal/microchip
+      groups:
+        - hal
+    - name: hal_nordic
+      revision: c1bfb432aceee01ca29f6f4993ed37e16e6be066
+      path: modules/hal/nordic
+      groups:
+        - hal
+    - name: hal_nuvoton
+      revision: 0f411a85da7d17a612d54450f608f4d30cdb971f
+      path: modules/hal/nuvoton
+      groups:
+        - hal
+    - name: hal_nxp
+      revision: c73f19e0aa1cf607883873ad5db7ccb8d59d1eff
+      path: modules/hal/nxp
+      groups:
+        - hal
+    - name: hal_openisa
+      revision: eabd530a64d71de91d907bad257cd61aacf607bc
+      path: modules/hal/openisa
+      groups:
+        - hal
+    - name: hal_quicklogic
+      revision: bad894440fe72c814864798c8e3a76d13edffb6c
+      path: modules/hal/quicklogic
+      groups:
+        - hal
+    - name: hal_realtek
+      path: modules/hal/realtek
+      revision: 29d365ccfbceb9f42ce666d75463fbe2c83b8e29
+      west-commands: west/west-commands.yml
+      groups:
+        - hal
+    - name: hal_renesas
+      path: modules/hal/renesas
+      revision: f3d847daccb3fb94980e1222f05049082592dc29
+      groups:
+        - hal
+    - name: hal_rpi_pico
+      path: modules/hal/rpi_pico
+      revision: 2e9dbf14fa56e5907aefb07e8e75010ec5210946
+      groups:
+        - hal
+    - name: hal_sifli
+      revision: 86fa0e9433fda1a760e0077c19b8407ecceea2f9
+      path: modules/hal/sifli
+      groups:
+        - hal
+    - name: hal_silabs
+      revision: f2566a1021f46d7456d21e8cc9a5e4c6a9f9b3c4
+      path: modules/hal/silabs
+      groups:
+        - hal
+    - name: hal_st
+      revision: 066d2f481ce6c35a94730a3bc4bd05e9fb0e767c
+      path: modules/hal/st
+      groups:
+        - hal
+    - name: hal_stm32
+      revision: 3b74963cff00d81a1705fd7ba80bba54cfbc853c
+      path: modules/hal/stm32
+      groups:
+        - hal
+    - name: hal_tdk
+      revision: 330218a1f25cd58eab3b81eda7510e73525c2e76
+      path: modules/hal/tdk
+      groups:
+        - hal
+    - name: hal_telink
+      revision: 4226c7fc17d5a34e557d026d428fc766191a0800
+      path: modules/hal/telink
+      groups:
+        - hal
+    - name: hal_ti
+      revision: 5e2cb42ecb5c3dbf8eed8e96b8d52248c5e06797
+      path: modules/hal/ti
+      groups:
+        - hal
+    - name: hal_wch
+      revision: fbfabfc590e86b74af873bd26d3b4433a0ffb9e9
+      path: modules/hal/wch
+      groups:
+        - hal
+    - name: hal_wurthelektronik
+      revision: 7c1297ea071d03289112eb24e789c89c7095c0a2
+      path: modules/hal/wurthelektronik
+      groups:
+        - hal
+    - name: hal_xtensa
+      revision: 60224c27bed1466287f0246ac04c902b92331c29
+      path: modules/hal/xtensa
+      groups:
+        - hal
+    - name: hostap
+      path: modules/lib/hostap
+      revision: 24ff52376456c47d0747f575d288269936c61d59
+    - name: liblc3
+      revision: 48bbd3eacd36e99a57317a0a4867002e0b09e183
+      path: modules/lib/liblc3
+    - name: libmctp
+      revision: b6be45dfc5c67c43c3a5e12589ae3845ea00ab5e
+      path: modules/lib/libmctp
+    - name: libmetal
+      revision: e425e3bc3670aada8801886f0ad7c87956aecdee
+      path: modules/hal/libmetal
+      groups:
+        - hal
+    - name: libsbc
+      revision: 8e1beda02acb8972e29e6edbb423f7cafe16e445
+      path: modules/lib/libsbc
+    - name: littlefs
+      path: modules/fs/littlefs
+      groups:
+        - fs
+      revision: e9a8638fc228e43a3156ed3ac602229af3e3c1d5
+    - name: lora-basics-modem
+      revision: a8ddc544043e72807cf7db532478e1dda734ae7c
+      path: modules/lib/lora-basics-modem
+    - name: loramac-node
+      revision: 874544f2a8a0212a0cc12e5eea51a024fd3d93d1
+      path: modules/lib/loramac-node
+    - name: lvgl
+      revision: c9ffd4692de246eb911c7ba49b78a331b2c63c74
+      path: modules/lib/gui/lvgl
+    - name: mbedtls
+      revision: d050aa11d42a21906d099d4facbe771fadd14dcb
+      path: modules/crypto/mbedtls
+      groups:
+        - crypto
+    - name: mcuboot
+      revision: 40b6c74e09550bb62efb197c9fb5a407e6299abf
+      path: bootloader/mcuboot
+      groups:
+        - bootloader
+    - name: mipi-sys-t
+      path: modules/debug/mipi-sys-t
+      groups:
+        - debug
+      revision: 5a9d6055b62edc54566d6d0034d9daec91749b98
+    - name: nanopb
+      revision: 2de40e37c89e5bef88f92639e309860f0239ac26
+      path: modules/lib/nanopb
+    - name: net-tools
+      revision: b3eae79a7546b369b3b8475323b6653c14c89ba8
+      path: tools/net-tools
+      groups:
+        - tools
+    - name: nrf_hw_models
+      revision: 0569cfac3d8dd9c69f959dbc877f386139ebffcf
+      path: modules/bsim_hw_models/nrf_hw_models
+    - name: nrf_wifi
+      revision: 45cb18fd563d7212d2a828da94d1a16455ec80e5
+      path: modules/lib/nrf_wifi
+    - name: open-amp
+      revision: 6833b0d2cd8dcb0fa51908a5c2e3732e2a82048f
+      path: modules/lib/open-amp
+    - name: openthread
+      revision: 123c5b2022d04122e9fbb42fce4999b5f73b540e
+      path: modules/lib/openthread
+    - name: percepio
+      path: modules/debug/percepio
+      revision: f5f2f01f2830cf7082ac3264887aaaade213d568
+      groups:
+        - debug
+    - name: picolibc
+      path: modules/lib/picolibc
+      revision: 01254932e8e81085817ed61fd858648584ffe37c
+    - name: psa-arch-tests
+      revision: 3ce2420dd321c86928b40d33a8f799f5138469d3
+      path: modules/tee/tf-m/psa-arch-tests
+      groups:
+        - testing
+        - tee
+    - name: reqmgmt
+      path: doc/reqmgmt
+      revision: c6803e9b4e9bf9ae7fad3c7cd85dbf35d0d09ede
+    - name: segger
+      revision: 50892fdbcf2f570e67baa72b8894a66b16946f72
+      path: modules/debug/segger
+      groups:
+        - debug
+    - name: tf-m-tests
+      revision: 420c95daa7a25143bb88f807a1e2c432dd4372e8
+      path: modules/tee/tf-m/tf-m-tests
+      groups:
+        - testing
+        - tee
+    - name: tf-psa-crypto
+      revision: 06810b5a216a48371c9b404653902ac28b32cc0a
+      path: modules/crypto/tf-psa-crypto
+      groups:
+        - crypto
+    - name: tf-psa-crypto-drivers
+      revision: edb74a92e602cd21a218836aff41a0600229978c
+      path: modules/crypto/tf-psa-crypto-drivers
+      groups:
+        - crypto
+    - name: trusted-firmware-a
+      revision: 8f1d632d8d1d50fcaf0e9514836e9eeabc6516dd
+      path: modules/tee/tf-a/trusted-firmware-a
+      groups:
+        - tee
+    - name: trusted-firmware-m
+      revision: 2b86c786386b32328e262212e7d817582f82510e
+      path: modules/tee/tf-m/trusted-firmware-m
+      groups:
+        - tee
+    - name: uoscore-uedhoc
+      revision: dc0ab6345450668de3f9597320a48c5a2d409bb6
+      path: modules/lib/uoscore-uedhoc
+    - name: zcbor
+      revision: ba7a3b7139e6a3d24513384b58fe8bfd6894f2a8
+      path: modules/lib/zcbor
+    - name: zephyr-xenlib
+      revision: 41960c80282d4cf86600bdd43f20cf1b13ed5001
+      path: modules/lib/zephyr-xenlib
+  # zephyr-keep-sorted-stop
+
+  self:
+    path: zephyr
+    west-commands: scripts/west-commands.yml
+    import: submanifests

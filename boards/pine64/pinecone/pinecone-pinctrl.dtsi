@@ -1,0 +1,51 @@
+/*
+ * Copyright (c) 2026 MASSDRIVER EI (massdriver.space)
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/pinctrl/bl602x-pinctrl.h>
+
+&pinctrl {
+	uart0_default: uart0_default {
+		group1 {
+			pinmux = <GPIO7_UART0_RX>,
+				 <GPIO16_UART0_TX>;
+			bias-pull-up;
+			input-schmitt-enable;
+		};
+	};
+
+	uart0_sleep: uart0_sleep {
+		group1 {
+			pinmux = <GPIO7_UART0_RX>,
+				 <GPIO16_UART0_TX>;
+			bias-high-impedance;
+		};
+	};
+
+	pwm0_default: pwm0_default {
+		group1 {
+			pinmux = <GPIO11_PWM_CH1>,
+				 <GPIO17_PWM_CH2>,
+				 <GPIO14_PWM_CH4>;
+			bias-pull-up;
+			input-schmitt-enable;
+			drive-strength = <1>;
+		};
+	};
+
+	sf1_default: sf1_default {
+		group1 {
+			pinmux = <GPIO23_SF1_CLK>,
+				 <GPIO24_SF1_CS>,
+				 <GPIO28_SF1_D0>,
+				 <GPIO26_SF1_D1>,
+				 <GPIO27_SF1_D2>,
+				 <GPIO25_SF1_D3>;
+			bias-pull-up;
+			input-schmitt-enable;
+			drive-strength = <0>;
+		};
+	};
+};

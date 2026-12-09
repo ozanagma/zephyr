@@ -1,0 +1,13 @@
+board:
+  name: ai_m61_32s_kit
+  full_name: Ai-Thinker M61-32S development board
+  vendor: aithinker
+  socs:
+    - name: bl618m65q2i
+      variants:
+        - name: "safe_overclock"
+        - name: "unsafe_overclock"
+    - name: bl618m05q2i
+      variants:
+        - name: "safe_overclock"
+        - name: "unsafe_overclock"

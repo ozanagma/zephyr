@@ -1,0 +1,21 @@
+common:
+  tags:
+    - adc
+    - drivers
+    - userspace
+tests:
+  drivers.adc.emul:
+    depends_on: adc
+    platform_allow:
+      - native_sim
+    integration_platforms:
+      - native_sim
+  drivers.adc.emul.stream:
+    depends_on: adc
+    platform_allow:
+      - native_sim
+    integration_platforms:
+      - native_sim
+    extra_configs:
+      - CONFIG_ADC_STREAM=y
+      - CONFIG_TEST_USERSPACE=n

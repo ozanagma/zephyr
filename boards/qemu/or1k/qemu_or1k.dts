@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/dts-v1/;
+
+#include "qemu_or1k.dtsi"
+
+/ {
+	model = "QEMU OpenRISC 1000 virt";
+};

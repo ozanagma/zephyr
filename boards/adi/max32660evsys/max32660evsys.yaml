@@ -1,0 +1,15 @@
+identifier: max32660evsys
+name: max32660evsys
+vendor: adi
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+supported:
+  - gpio
+  - serial
+  - spi
+  - watchdog
+ram: 32
+flash: 256

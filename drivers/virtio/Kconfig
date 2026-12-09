@@ -1,0 +1,30 @@
+# Copyright (c) 2024 Antmicro <www.antmicro.com>
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig VIRTIO
+	bool "Support for VIRTIO"
+	help
+	  Enable options for VIRTIO
+
+if VIRTIO
+
+module = VIRTIO
+module-str = VIRTIO
+source "subsys/logging/Kconfig.template.log_config"
+
+config VIRTIO_PCI
+	bool "Support for VIRTIO over PCI"
+	default y
+	depends on DT_HAS_VIRTIO_PCI_ENABLED
+	select PCIE
+	help
+	  Enable options for VIRTIO over PCI
+
+config VIRTIO_MMIO
+	bool "Support for VIRTIO over MMIO"
+	default y
+	depends on DT_HAS_VIRTIO_MMIO_ENABLED
+	help
+	  Enable options for VIRTIO over MMIO
+
+endif # VIRTIO

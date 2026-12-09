@@ -1,0 +1,25 @@
+#
+# Copyright 2026 NXP
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+identifier: frdm_mcxw70
+name: NXP FRDM-MCXW70
+type: mcu
+arch: arm
+ram: 163
+flash: 1160
+toolchain:
+  - zephyr
+  - gnuarmemb
+supported:
+  - flash
+  - gpio
+  - pinctrl
+  - uart
+  - trng
+  - crc
+  - spi
+  - netif:openthread
+vendor: nxp

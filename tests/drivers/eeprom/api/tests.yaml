@@ -1,0 +1,23 @@
+common:
+  depends_on: eeprom
+  tags:
+    - drivers
+    - eeprom
+tests:
+  drivers.eeprom.api:
+    # Tests overwrite EEPROM content, require a fixture to be set in order not to corrupt EEPROM
+    # contents on MCU targets.
+    platform_type:
+      - mcu
+    harness_config:
+      fixture: eeprom
+  drivers.eeprom.api.simulation:
+    # Tests overwrite EEPROM content, limit fixture-less tests to simulated/emulated targets.
+    platform_type:
+      - qemu
+      - sim
+      - native
+    integration_platforms:
+      - native_sim
+      - native_sim/native/64
+      - qemu_x86

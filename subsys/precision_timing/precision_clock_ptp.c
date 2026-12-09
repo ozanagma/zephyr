@@ -1,0 +1,197 @@
+/*
+ * SPDX-FileCopyrightText: Copyright The Zephyr Project Contributors
+ * SPDX-FileCopyrightText: Copyright (c) 2026 Philipp Steiner
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <errno.h>
+#include <limits.h>
+
+#include <zephyr/drivers/ptp_clock.h>
+#include <zephyr/precision_timing/precision_clock_output.h>
+#include <zephyr/precision_timing/precision_clock_ptp.h>
+#include <zephyr/sys/clock.h>
+
+/* Scaled ppm values are passed to the PTP clock as they are. */
+BUILD_ASSERT(PRECISION_CLOCK_SCALED_PPM_SHIFT == PTP_CLOCK_SCALED_PPM_SHIFT);
+
+static const struct ptp_clock_driver_api *ptp_api(const struct precision_clock *precision_clk)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+
+	return DEVICE_API_GET(ptp_clock, adapter->dev);
+}
+
+static int precision_clock_ptp_read(const struct precision_clock *precision_clk,
+				    precision_time_t *time_ns)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+	const struct ptp_clock_driver_api *api = ptp_api(precision_clk);
+	struct net_ptp_time ptp_time;
+	uint64_t seconds_limit = PRECISION_TIME_MAX / NSEC_PER_SEC;
+	uint32_t nanoseconds_limit = PRECISION_TIME_MAX % NSEC_PER_SEC;
+	int ret;
+
+	ret = api->get(adapter->dev, &ptp_time);
+	if (ret < 0) {
+		return ret;
+	}
+
+	if (ptp_time.nanosecond >= NSEC_PER_SEC || ptp_time.second > seconds_limit ||
+	    (ptp_time.second == seconds_limit && ptp_time.nanosecond > nanoseconds_limit)) {
+		return -ERANGE;
+	}
+
+	*time_ns = (precision_time_t)ptp_time.second * NSEC_PER_SEC + ptp_time.nanosecond;
+
+	return 0;
+}
+
+static int precision_clock_ptp_set(const struct precision_clock *precision_clk,
+				   precision_time_t time_ns)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+	const struct ptp_clock_driver_api *api = ptp_api(precision_clk);
+	struct net_ptp_time ptp_time;
+
+	if (time_ns < 0) {
+		return -ERANGE;
+	}
+
+	ptp_time.second = (uint64_t)(time_ns / NSEC_PER_SEC);
+	ptp_time.nanosecond = (uint32_t)(time_ns % NSEC_PER_SEC);
+
+	return api->set(adapter->dev, &ptp_time);
+}
+
+static int precision_clock_ptp_adjust_phase(const struct precision_clock *precision_clk,
+					    precision_time_t phase_ns)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+	const struct ptp_clock_driver_api *api = ptp_api(precision_clk);
+
+	if (phase_ns < INT_MIN || phase_ns > INT_MAX) {
+		return -ERANGE;
+	}
+
+	return api->adjust(adapter->dev, (int)phase_ns);
+}
+
+static int precision_clock_ptp_adjust_rate(const struct precision_clock *precision_clk,
+					   int64_t scaled_ppm)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+
+	return ptp_clock_adjust_rate(adapter->dev, scaled_ppm);
+}
+
+#ifdef CONFIG_PRECISION_CLOCK_OUTPUT
+static const struct precision_clock_output_provider *
+precision_clock_ptp_output_provider(const struct precision_clock_ptp_adapter *adapter)
+{
+	const struct ptp_clock_driver_api *api;
+
+	if (adapter == NULL || adapter->dev == NULL) {
+		return NULL;
+	}
+
+	api = DEVICE_API_GET(ptp_clock, adapter->dev);
+	return api->output;
+}
+
+static int precision_clock_ptp_output_get_caps(const struct precision_clock *precision_clk,
+					       struct precision_clock_output_caps *caps)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+	const struct precision_clock_output_provider *provider;
+
+	if (adapter == NULL || caps == NULL) {
+		return -EINVAL;
+	}
+
+	provider = precision_clock_ptp_output_provider(adapter);
+	if (provider == NULL || provider->get_caps == NULL) {
+		return -ENOTSUP;
+	}
+
+	return provider->get_caps(adapter->dev, caps);
+}
+
+static int precision_clock_ptp_output_start(const struct precision_clock *precision_clk,
+					   uint32_t channel,
+					   const struct precision_clock_output_config *config)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+	const struct precision_clock_output_provider *provider;
+
+	if (adapter == NULL || config == NULL) {
+		return -EINVAL;
+	}
+
+	provider = precision_clock_ptp_output_provider(adapter);
+	if (provider == NULL || provider->start == NULL) {
+		return -ENOTSUP;
+	}
+
+	return provider->start(adapter->dev, channel, config);
+}
+
+static int precision_clock_ptp_output_stop(const struct precision_clock *precision_clk,
+					   uint32_t channel)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+	const struct precision_clock_output_provider *provider;
+
+	if (adapter == NULL) {
+		return -EINVAL;
+	}
+
+	provider = precision_clock_ptp_output_provider(adapter);
+	if (provider == NULL || provider->stop == NULL) {
+		return -ENOTSUP;
+	}
+
+	return provider->stop(adapter->dev, channel);
+}
+
+static int precision_clock_ptp_output_get_status(const struct precision_clock *precision_clk,
+						 uint32_t channel,
+						 struct precision_clock_output_status *status)
+{
+	const struct precision_clock_ptp_adapter *adapter = precision_clk->data;
+	const struct precision_clock_output_provider *provider;
+
+	if (adapter == NULL || status == NULL) {
+		return -EINVAL;
+	}
+
+	provider = precision_clock_ptp_output_provider(adapter);
+	if (provider == NULL || provider->get_status == NULL) {
+		return -ENOTSUP;
+	}
+
+	return provider->get_status(adapter->dev, channel, status);
+}
+#endif /* CONFIG_PRECISION_CLOCK_OUTPUT */
+
+static const struct precision_clock_api precision_clock_ptp_api = {
+	.read = precision_clock_ptp_read,
+	.set = precision_clock_ptp_set,
+	.adjust_phase = precision_clock_ptp_adjust_phase,
+	.adjust_rate = precision_clock_ptp_adjust_rate,
+#ifdef CONFIG_PRECISION_CLOCK_OUTPUT
+	.output_get_caps = precision_clock_ptp_output_get_caps,
+	.output_start = precision_clock_ptp_output_start,
+	.output_stop = precision_clock_ptp_output_stop,
+	.output_get_status = precision_clock_ptp_output_get_status,
+#endif /* CONFIG_PRECISION_CLOCK_OUTPUT */
+};
+
+void precision_clock_ptp_init(struct precision_clock_ptp_adapter *adapter,
+			      const struct device *dev)
+{
+	adapter->dev = dev;
+	adapter->precision_clk.api = &precision_clock_ptp_api;
+	adapter->precision_clk.data = adapter;
+}

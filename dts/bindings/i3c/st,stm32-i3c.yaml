@@ -1,0 +1,66 @@
+# Copyright (c) 2024 EXALT Technologies.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+title: STM32 I3C controller
+
+description: |
+  STM32 Improved Inter-Integrated Circuit (I3C) controller,
+  capable of operating as controller or target.
+
+compatible: "st,stm32-i3c"
+
+include: [i3c-controller.yaml, pinctrl-device.yaml, reset-device.yaml]
+
+class: [i3c, i2c]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  resets:
+    required: true
+
+  pinctrl-0:
+    required: true
+
+  dmas:
+    description: |
+      Optional DMA channel specifier, required for DMA transactions.
+
+  dma-names:
+    enum: ["rs", "rx", "tc", "tx"]
+    description: |
+      Up to four DMA cells must be specified:
+      - "rs": Status words reception
+      - "rx": Data reception
+      - "tc": Control words transmission
+      - "tx": Data transmission
+
+  target-mode:
+    type: boolean
+    description: |
+      Initialize this I3C instance in target mode instead of controller mode.
+
+  mipi-instance:
+    type: int
+    description: |
+      Initial MIPI instance bits of PID to expose when the instance is initialized in target mode.
+
+  dcr:
+    type: int
+    description: |
+      Initial Device Characteristics Register value advertised when initialized in target mode.
+
+  mrl:
+    type: int
+    description: |
+      Initial Maximum Read Length advertised when initialized in target mode.
+
+  mwl:
+    type: int
+    description: |
+      Initial Maximum Write Length advertised when initialized in target mode.

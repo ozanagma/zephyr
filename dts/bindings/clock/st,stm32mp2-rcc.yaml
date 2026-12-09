@@ -1,0 +1,32 @@
+# Copyright (C) 2025 Savoir-faire Linux, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  STM32MP2 RCC (Reset and Clock controller).
+
+  As for the peripherals, the clocks are configured per peripheral in the
+  corresponding device tree node. The clock controller is responsible for
+  enabling/disabling the clocks for the peripherals, when allowed by the
+  Resource Isolation Framework (RIF) configuration.
+
+  To declare a peripheral "PERx" clock in the dtsi, you can follow the example
+  below, where the second entry is the clock crossbar (flexgen) channel number
+  (FLEXGEN_CH) that feeds the peripheral kernel clock. Declaring it lets the
+  clock controller resolve the peripheral rate without any peripheral-specific
+  code:
+    PERx {
+      ...
+      clocks = <&rcc STM32_CLOCK(PERx, STM32_CLK)>,
+               <&rcc STM32_SRC_FLEXGEN(FLEXGEN_CH) NO_SEL>;
+      ...
+    };
+
+compatible: "st,stm32mp2-rcc"
+
+include:
+  - name: st,stm32-rcc.yaml
+    property-blocklist:
+      - ahb-prescaler
+      - apb1-prescaler
+      - apb2-prescaler
+      - undershoot-prevention

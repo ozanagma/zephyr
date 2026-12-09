@@ -1,0 +1,19 @@
+identifier: nucleo_l432kc
+name: ST Nucleo L432KC
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 64
+flash: 256
+supported:
+  - can
+  - counter
+  - dma
+  - gpio
+  - nvs
+  - pwm
+  - spi
+  - uart
+vendor: st

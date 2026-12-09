@@ -1,0 +1,36 @@
+#
+# Copyright 2022-2026 NXP
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+identifier: rd_rw612_bga
+name: NXP RD-RW612-BGA
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 960
+flash: 65536
+supported:
+  - adc
+  - counter
+  - dac
+  - dma
+  - dmic
+  - entropy
+  - flash
+  - gpio
+  - hwinfo
+  - i2c
+  - i2s
+  - pwm
+  - spi
+  - usb_device
+  - usb_host
+  - watchdog
+  - wuc
+  - netif:eth
+  - netif:openthread
+vendor: nxp

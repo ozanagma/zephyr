@@ -1,0 +1,32 @@
+#
+# Copyright 2026 NXP
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+identifier: lpcxpresso54628
+name: NXP LPCXpresso54628
+type: mcu
+arch: arm
+ram: 160
+flash: 512
+toolchain:
+  - zephyr
+  - gnuarmemb
+supported:
+  - arduino_gpio
+  - arduino_i2c
+  - arduino_serial
+  - arduino_spi
+  - counter
+  - crc
+  - gpio
+  - hwinfo
+  - i2c
+  - netif:eth
+  - ptp_clock
+  - pwm
+  - spi
+  - uart
+  - watchdog
+vendor: nxp

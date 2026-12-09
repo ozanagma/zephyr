@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2018 Foundries.io Ltd
+
+if BOARD_RV32M1_VEGA
+
+if BT
+
+config RV32M1_INTMUX_CHANNEL_2
+	default n
+
+config RV32M1_INTMUX_CHANNEL_3
+	default n
+
+endif # BT
+
+endif # BOARD_RV32M1_VEGA

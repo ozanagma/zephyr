@@ -1,0 +1,24 @@
+# Copyright (c) 2020 Linaro Limited
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+    STM32 Pin controller.
+
+    Based on pincfg-node.yaml binding.
+
+    Note: `bias-disable` and `drive-push-pull` are default pin configurations.
+           They will be applied in case no `bias-foo` or `driver-bar` properties
+           are set.
+
+compatible: "st,stm32-pinctrl"
+
+include: st,stm32-pinctrl-common.yaml
+
+child-binding:
+  properties:
+    slew-rate:
+      enum:
+        - "low-speed"           # Default value.
+        - "medium-speed"
+        - "high-speed"
+        - "very-high-speed"

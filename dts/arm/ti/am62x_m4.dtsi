@@ -1,0 +1,89 @@
+/*
+ * Copyright (c) 2023 Texas Instruments Incorporated
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <mem.h>
+#include <freq.h>
+#include <arm/armv7-m.dtsi>
+#include <zephyr/dt-bindings/pinctrl/ti-k3-pinctrl.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/i2c/i2c.h>
+
+#include <ti/am62-mcu.dtsi>
+#include <ti/am62-main.dtsi>
+
+/ {
+	interrupt-parent = <&nvic>;
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <DT_FREQ_M(400)>;
+
+		cpu0: cpu@0 {
+			compatible = "arm,cortex-m4f";
+			reg = <0>;
+			device_type = "cpu";
+		};
+	};
+
+	/*
+	 * I-RAM and D-RAM can be used in unified mode, i.e. instruction code and data can be placed
+	 * in any bank. Since unaligned accesses are converted internally by the CM4 into
+	 * aligned accesses of smaller sizes, even accessing unaligned data at the boundary
+	 * between I-RAM and D-RAM should not cause problems in unified mode. However, note
+	 * that using unified mode can have a performance penalty.
+	 */
+	sram0: memory@0 {
+		compatible = "mmio-sram";
+		reg = <0x0 DT_SIZE_K(256)>;
+		#address-cells = <0x1>;
+		#size-cells = <0x1>;
+
+		/* 192 KB of SRAM (I-Code) */
+		sram_icode: memory@0 {
+			reg = <0x00000000 DT_SIZE_K(192)>;
+			device_type = "memory";
+		};
+
+		/* 64 KB of SRAM (D-Code) */
+		sram_dcode: memory@30000 {
+			reg = <0x00030000 DT_SIZE_K(64)>;
+			device_type = "memory";
+		};
+	};
+
+	sysclk: system-clock {
+		compatible = "fixed-clock";
+		clock-frequency = <DT_FREQ_M(400)>;
+		#clock-cells = <0>;
+	};
+};
+
+&mcu_rti0 {
+	interrupts = <19 4>;
+};
+
+&mcu_i2c0 {
+	interrupts = <17 4>;
+};
+
+&mcu_uart0 {
+	interrupts = <24 4>;
+};
+
+&main_mbox0 {
+	interrupts = <50 4>;
+	usr-id = <2>;
+	status = "okay";
+};
+
+&nvic {
+	arm,num-irq-priority-bits = <3>;
+};
+
+&systick {
+	status = "okay";
+};

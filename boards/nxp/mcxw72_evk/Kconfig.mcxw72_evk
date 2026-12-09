@@ -1,0 +1,5 @@
+# Copyright 2024-2026 NXP
+# SPDX-License-Identifier: Apache-2.0
+
+config BOARD_MCXW72_EVK
+	select SOC_PART_NUMBER_MCXW727CMFTA

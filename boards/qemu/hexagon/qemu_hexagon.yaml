@@ -1,0 +1,23 @@
+identifier: qemu_hexagon
+name: QEMU Hexagon Virtual Machine
+type: qemu
+simulation:
+  - name: qemu
+    exec: qemu-system-hexagon
+arch: hexagon
+toolchain:
+  - hexagon
+env:
+  - HEXAGON_TOOLCHAIN_PATH
+preferred_toolchain: hexagon
+ram: 16384
+testing:
+  default: true
+  timeout_multiplier: 2
+  ignore_tags:
+    - net
+    - bluetooth
+    - cpp
+supported:
+  - uart
+vendor: qemu

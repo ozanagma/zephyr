@@ -1,0 +1,74 @@
+# Copyright 2022-2024, 2026 NXP
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_SERIES_RW6XX
+	select ARM
+	select CPU_CORTEX_M33
+	select CPU_CORTEX_M_HAS_DWT
+	select CLOCK_CONTROL
+	select SOC_RESET_HOOK
+	select CPU_HAS_ARM_SAU
+	select CPU_HAS_ARM_MPU
+	select CPU_HAS_FPU
+	select ARM_TRUSTZONE_M
+	select CPU_CORTEX_M_HAS_SYSTICK
+	select HAS_MCUX
+	select HAS_MCUX_CACHE
+	select HAS_MCUX_ELS_PKC
+	select HAS_PM
+	select HAS_POWEROFF
+	select PM_STATE_SET_IRQ_UNLOCKED if !MULTITHREADING
+	select HAS_NXP_MONOLITHIC_NBU
+	select SOC_EARLY_INIT_HOOK
+	select HAS_SEGGER_RTT if ZEPHYR_SEGGER_MODULE
+	select DSP_POWERQUAD_ADDR_REMAP if DSP_BACKEND_POWERQUAD
+
+if SOC_SERIES_RW6XX
+
+config SOC_SERIES_RW6XX_T3_CAU_POWER_SAVE
+	bool "T3 clock shutdown and CAU sleep power saving"
+	depends on PM && !ADC_MCUX_GAU && !DAC_MCUX_GAU && !COMPARATOR_NXP_ACOMP && \
+		!ENTROPY_NXP_ELS_TRNG && !MCUX_ELS_PKC && \
+		!I2C_MCUX_FLEXCOMM && !SPI_MCUX_FLEXCOMM && \
+		!COUNTER_MCUX_CTIMER && !PWM_MCUX_CTIMER && !CLOCK_MONITOR_NXP_FMEAS
+	help
+	  Disable T3 clocks at the end of SoC clock initialization on boot and
+	  PM3 wakeup. DTRNG, GDET and peripherals requiring T3 clocks cannot be used with this
+	  option. Flexcomm I2C/SPI, CTIMER, ELS/PKC and clock monitoring must be
+	  disabled because their clock paths can use T3. Power down CAU in
+	  sleep when CLK32K uses RC32K or XTAL32K;
+	  retain CAU when CLK32K uses its NCO. This option is disabled by default.
+
+menuconfig NXP_RW6XX_BOOT_HEADER
+	bool "Create boot header"
+	default y if !BOOTLOADER_MCUBOOT
+	help
+	  Create data structures required by the boot ROM to boot the
+	  application from an external flash device.
+
+if NXP_RW6XX_BOOT_HEADER
+
+rsource "../common/Kconfig.rom_loader"
+
+config FLASH_CONFIG_OFFSET
+	hex "Flash config data offset"
+	default 0x400
+	help
+	  The flash config offset provides the boot ROM with the on-board
+	  flash type and parameters. The boot ROM requires a fixed flash config
+	  offset for FlexSPI device.
+
+config IMAGE_VECTOR_TABLE_OFFSET
+	hex "Image vector table offset"
+	default 0x1000
+	help
+	  The Image Vector Table (IVT) provides the boot ROM with pointers to
+	  the application entry point and device configuration data. The boot
+	  ROM requires a fixed IVT offset for each type of boot device.
+
+endif # NXP_RW6XX_BOOT_HEADER
+
+rsource "../common/Kconfig.flexspi_xip"
+rsource "../common/Kconfig.nbu"
+
+endif # SOC_SERIES_RW6XX

@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: TI MSPM0 GPIO
+
+compatible: "ti,mspm0-gpio"
+
+include: [gpio-controller.yaml, base.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
+
+  "#gpio-cells":
+    const: 2
+
+  pinmux:
+    type: phandles
+    required: true
+    description: |
+      GPIO-function pinctrl nodes in pin order (index = pin number); each
+      carries the pin's pinmux, applied via pinctrl_configure_pins(). A node
+      with pinmux 0 marks a non-bonded pin.
+
+gpio-cells:
+  - pin
+  - flags
